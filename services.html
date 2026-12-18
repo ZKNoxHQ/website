@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | ZKNOX</title>
+    <meta name="description" content="ZKNOX services: hardware wallet and signer apps, post-quantum migration, and security reviews of cryptographic protocols. Contact contact@zknox.com.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script src="/nav.js" defer></script>
+</head>
+<body>
+    <nav data-zknox-nav></nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Services</h1>
+            <p class="lead">
+                What we do for you, and the work that backs it.
+            </p>
+            <div class="hero-actions">
+                <a href="mailto:contact@zknox.com" class="btn btn-light">Email us</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="block">
+            <div class="container">
+                <ul class="offers">
+                    <li class="offer">
+                        <div class="offer-what">
+                            <h3>Hardware wallet &amp; signer apps</h3>
+                            <p>Signer apps for Ledger, Passport and custom secure hardware, from protocol support to clear signing.</p>
+                        </div>
+                        <div class="offer-proof">
+                            <p>
+                                Nicolas created the Ledger Nano. We built the Universal Ethereum Signer for Foundation's
+                                Passport, funded by an Ethereum Foundation grant.
+                            </p>
+                            <div class="moment-links">
+                                <a href="media.html">Watch the Devcon talk</a>
+                                <a href="sideloader.html">Try our Ledger demos</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="offer">
+                        <div class="offer-what">
+                            <h3>Post-quantum migration</h3>
+                            <p>A migration plan and its implementation, for accounts, on-chain verifiers and the devices that sign.</p>
+                        </div>
+                        <div class="offer-proof">
+                            <p>
+                                We wrote EIP-8051 (ML-DSA) and EIP-8052 (Falcon), and our optimisation cut Falcon signature
+                                verification on Ethereum from 24M to 2M gas.
+                            </p>
+                            <div class="moment-links">
+                                <a href="https://eips.ethereum.org/EIPS/eip-8051" target="_blank" rel="noopener">EIP-8051</a>
+                                <a href="https://eips.ethereum.org/EIPS/eip-8052" target="_blank" rel="noopener">EIP-8052</a>
+                                <a href="https://github.com/ZKNoxHQ/ETHFALCON" target="_blank" rel="noopener">ETHFALCON</a>
+                                <a href="https://github.com/ZKNoxHQ/ETHDILITHIUM" target="_blank" rel="noopener">ETHDILITHIUM</a>
+                                <a href="https://pq4337.netlify.app/" target="_blank" rel="noopener">PQ 4337 wallet</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="offer">
+                        <div class="offer-what">
+                            <h3>Security reviews of cryptographic protocols</h3>
+                            <p>Reviews of ZK circuits, privacy protocols and key management, by people who build them.</p>
+                        </div>
+                        <div class="offer-proof">
+                            <p>
+                                We analyse, disclose and fix cryptographic vulnerabilities.
+                            </p>
+                            <div class="moment-links">
+                                <a href="https://zknox.eth.limo/posts/2026/03/26/privacy-pools-postmortem.html" target="_blank" rel="noopener">Privacy Pools</a>
+                                <a href="https://zknox.eth.limo/posts/2026/10/08/ppoi-dummybug.html" target="_blank" rel="noopener">PPOI circuit flaw</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="contact-band">
+            <div class="container">
+                <h2>Have a wallet, protocol or device to secure?</h2>
+                <p>Tell us what you are building.</p>
+                <div class="hero-actions">
+                    <a href="mailto:contact@zknox.com" class="btn btn-light">Email us</a>
+                    <a href="mailto:contact@zknox.com" class="contact-address">contact@zknox.com</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer data-zknox-footer></footer>
+</body>
+</html>

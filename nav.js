@@ -18,6 +18,7 @@
     var MOBILE = '(max-width: 900px)';
 
     var LINKS = [
+        { label: 'Services', href: '/services.html' },
         {
             label: 'Demo', href: '/demo.html', items: [
                 { label: 'Ledger official apps', href: '/official-apps.html' },

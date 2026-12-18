@@ -30,7 +30,9 @@
         <!-- Timeline, newest first: one <li class="moment"> per event, grouped by year.
              The month is written only on the first event of each month.
              A talk is a <figure class="video"> inside its event; data-yt is the YouTube id
-             (data-start: optional start time in seconds). A talk without a recording uses .video-none.
+             (data-start: optional start time in seconds). Slides are a "Slides" link in its figcaption,
+             to the PDF in github.com/ZKNoxHQ/Communications. Talks without a recording go in a
+             <ul class="talks"> list (title, speaker, slides link) instead of video figures.
              Logos live in logos/; an event without a logo file shows its name
              (<span class="event-name">...</span>): replace it with <img src="logos/NAME.svg" alt="...">. -->
         <section class="block">
@@ -65,7 +67,7 @@
                                         <img src="https://i.ytimg.com/vi/XffwTy3S_FI/hqdefault.jpg" alt="" loading="lazy">
                                         <span class="video-play" aria-hidden="true"></span>
                                     </a>
-                                    <figcaption><span class="video-title">You can't withdraw your privacy: PQ analysis of Kohaku privacy protocols</span><span class="video-speaker">Simon Masson</span></figcaption>
+                                    <figcaption><span class="video-title">You can't withdraw your privacy: PQ analysis of Kohaku privacy protocols</span><span class="video-speaker">Simon Masson</span><div class="moment-links"><a href="https://github.com/ZKNoxHQ/Communications/blob/main/devcon20261105_quantum_privacy/beamer.pdf" target="_blank" rel="noopener">Slides</a></div></figcaption>
                                 </figure>
                             </div>
                         </div>
@@ -113,7 +115,7 @@
                                         <img src="https://i.ytimg.com/vi/FW5gkC9TwRg/hqdefault.jpg" alt="" loading="lazy">
                                         <span class="video-play" aria-hidden="true"></span>
                                     </a>
-                                    <figcaption><span class="video-title">Future-proof your treasury: post quantum accounts for Kohaku wallet</span><span class="video-speaker">Simon Masson</span></figcaption>
+                                    <figcaption><span class="video-title">Future-proof your treasury: post quantum accounts for Kohaku wallet</span><span class="video-speaker">Simon Masson</span><div class="moment-links"><a href="https://github.com/ZKNoxHQ/Communications/blob/main/ethcc26/beamer.pdf" target="_blank" rel="noopener">Slides</a></div></figcaption>
                                 </figure>
                                 <figure class="video">
                                     <a class="video-frame" href="https://www.youtube.com/watch?v=f-i4i9oNluA" data-yt="f-i4i9oNluA" target="_blank" rel="noopener" aria-label="Play: Hardware wallet integration of privacy preserving protocols for the Kohaku wallet">
@@ -136,6 +138,25 @@
                             <h3>FROSTGUN</h3>
                             <p class="moment-meta">ETHGlobal Buenos Aires</p>
                             <div class="moment-links"><a href="https://ethglobal.com/showcase/frostgun-vmw1h" target="_blank" rel="noopener">Showcase</a></div>
+                        </div>
+                    </li>
+                    <li class="moment moment-talk">
+                        <div class="moment-logo"><span class="event-name">Devconnect</span></div>
+                        <div class="moment-body">
+                            <p class="moment-kind">Talks</p>
+                            <h3>Devconnect, Buenos Aires</h3>
+                            <p class="moment-meta">Not recorded: slides only</p>
+                            <ul class="talks">
+                                <li>
+                                    <span class="video-title">Kohaku Hardware Signer: first post-quantum secure element implementation</span><span class="video-speaker">Simon Masson</span><div class="moment-links"><a href="https://github.com/ZKNoxHQ/Communications/blob/main/devconnect191125_mldsa_hw_onchain/beamer.pdf" target="_blank" rel="noopener">Slides</a></div>
+                                </li>
+                                <li>
+                                    <span class="video-title">Integration of privacy preserving primitives in hardware wallets</span><span class="video-speaker">Simon Masson</span><div class="moment-links"><a href="https://github.com/ZKNoxHQ/Communications/blob/main/DevConnect2025_hardware_privacy.pdf" target="_blank" rel="noopener">Slides</a></div>
+                                </li>
+                                <li>
+                                    <span class="video-title">Kohaku Wallet: post-quantum smart accounts on Ethereum today</span><span class="video-speaker">Renaud Dubois</span><div class="moment-links"><a href="https://github.com/ZKNoxHQ/Communications/blob/main/devconnect191125_PQKohaku/beamer.pdf" target="_blank" rel="noopener">Slides</a></div>
+                                </li>
+                            </ul>
                         </div>
                     </li>
                     <li class="moment moment-hackathon">
@@ -166,7 +187,7 @@
                                         <img src="https://i.ytimg.com/vi/5cFbHMuilok/hqdefault.jpg" alt="" loading="lazy">
                                         <span class="video-play" aria-hidden="true"></span>
                                     </a>
-                                    <figcaption><span class="video-title">Bringing Ethereum to post quantum era</span><span class="video-speaker">Renaud Dubois</span></figcaption>
+                                    <figcaption><span class="video-title">Bringing Ethereum to post quantum era</span><span class="video-speaker">Renaud Dubois</span><div class="moment-links"><a href="https://github.com/ZKNoxHQ/Communications/blob/main/ETHCC2025_BringEthereumtoPQ.pdf" target="_blank" rel="noopener">Slides</a></div></figcaption>
                                 </figure>
                             </div>
                         </div>

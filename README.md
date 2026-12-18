@@ -40,6 +40,7 @@ and `ZKNoxHQ/7702_Unchained`, each at a commit pinned in `sideloader.html`.
 website/
 │
 ├── index.html              # Home
+├── services.html           # Services: what we do, with the work behind each offer
 ├── demo.html               # Demo: Ledger official apps, Ledger ZKNOX apps, Rust Railgun wallet, PQ 4337 wallet
 ├── media.html              # Timeline, newest first: one entry per event, talk videos embedded
 ├── team.html               # The three of us, one page
@@ -73,7 +74,9 @@ website/
   the month is written only on the first event of that month.
   - A talk is a `<figure class="video">` inside its event, with the YouTube id in `data-yt`.
     The player loads only when someone presses play.
-  - Slides: drop the PDF in `slides/` and add a link under the talk's title.
+  - Slides: a "Slides" link in the talk's `figcaption`, to the PDF in
+    [ZKNoxHQ/Communications](https://github.com/ZKNoxHQ/Communications). A talk without a recording
+    goes in the event's `<ul class="talks">` list (title, speaker, slides) instead of a video.
   - Logos: put a white logo in `logos/` and replace the item's `<span class="event-name">…</span>`
     with `<img src="logos/NAME.svg" alt="…">`. EthCC and ETHGlobal still show their name as text.
 - **Old addresses** (`research.html`, `talks.html`, `team-simon.html`, ...) are sent to
@@ -101,7 +104,8 @@ at the site root; the `zknox-orange/` submodule supplies the JS bundle and the a
 
 | Page | Description |
 |------|-------------|
-| `index.html` | Home: hero, what we do, partners |
+| `index.html` | Home: hero, partners |
+| `services.html` | Services: signer apps, post-quantum migration, security reviews |
 | `demo.html` | Ledger official apps, Ledger ZKNOX apps, Rust Railgun wallet and PQ 4337 wallet |
 | `official-apps.html` | Ledger official apps installer (ZKNOX Blue engine, reads `zknox-blue/`) |
 | `sideloader.html` | Ledger ZKNOX apps sideloader (ZKNOX Orange engine, reads `zknox-orange/`) |

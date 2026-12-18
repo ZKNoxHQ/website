@@ -856,6 +856,21 @@ a.video-frame:hover img {
     margin-top: 0.65rem;
 }
 
+/* Talks that were not recorded: title, speaker and slides, in the same grid */
+.talks {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+    margin-top: 1.1rem;
+    padding: 0;
+}
+
+.video figcaption .moment-links,
+.talks .moment-links {
+    margin-top: 0.55rem;
+}
+
 .video-title {
     display: block;
     font-weight: 650;
@@ -1241,7 +1256,8 @@ footer {
         height: 56px;
     }
 
-    .videos {
+    .videos,
+    .talks {
         grid-template-columns: 1fr;
     }
 }
