@@ -1,7 +1,8 @@
-/* ZKNOX shared navigation — single source of truth for every page.
+/* ZKNOX shared navigation and footer — single source of truth for every page.
  *
  * Usage on any page (including the tool repos served from this origin):
  *     <nav data-zknox-nav></nav>
+ *     <footer data-zknox-footer></footer>
  *     <script src="/nav.js" defer></script>
  *
  * All hrefs are root-relative so they resolve identically from the site root
@@ -17,55 +18,16 @@
     var MOBILE = '(max-width: 900px)';
 
     var LINKS = [
-        { label: 'Home', href: '/' },
         {
-            label: 'Technologies', href: '/technologies.html', items: [
-                { label: 'Elliptic Curves', href: '/tech-ecc.html' },
-                { label: 'Hardware Wallets', href: '/tech-hw.html' },
-                { label: 'MPC', href: '/tech-mpc.html' },
-                { label: 'Post-Quantum Cryptography', href: '/tech-pqc.html' },
-                { label: 'Zero Knowledge', href: '/tech-zk.html' }
+            label: 'Demo', href: '/demo.html', items: [
+                { label: 'Ledger official apps', href: '/official-apps.html' },
+                { label: 'Ledger ZKNOX apps', href: '/sideloader.html' },
+                { label: 'Rust Railgun wallet', href: 'https://railgun-hardware.netlify.app/', external: true },
+                { label: 'PQ 4337 wallet', href: 'https://pq4337.netlify.app/', external: true }
             ]
         },
-        {
-            label: 'Products', href: '/products.html',
-            // items: [
-            //     { label: 'Cryptographic Libraries', href: '/products.html#libraries' },
-            //     { label: 'Hardware Integration', href: '/products.html#hardware' },
-            //     { label: 'Smart Contracts', href: '/products.html#contracts' },
-            //     { label: 'ZK Circuits', href: '/products.html#zk' }
-            // ]
-        },
-        {
-            label: 'Tools', href: '/tools.html', items: [
-                { label: 'ZKNOX Blue', href: '/official-apps.html' },
-                { label: 'ZKNOX Orange', href: '/sideloader.html' },
-                // { label: '7702 Unchained', href: '/unchained.html' },
-                { label: 'PQBIP39', href: '/demo-pqbip39.html' },
-                // { label: 'ZK-Hardware', href: '/demo-zk-hardware.html' },
-                { label: 'Faucet', href: '/faucet.html' }
-            ]
-        },
-        {
-            label: 'Research', href: '/research.html', items: [
-                { label: 'Blog', href: '/blog.html' },
-                { label: 'EIPs', href: '/eips.html' },
-                { label: 'Hackathons', href: '/hackathons.html' },
-                { label: 'Papers', href: '/papers.html' },
-                { label: 'Talks', href: '/talks.html' }
-            ]
-        },
-        {
-            label: 'Services', href: '/services.html',
-            // items: [
-            // { label: 'Audits', href: '/services.html#audits' },
-            // { label: 'Design', href: '/services.html#design' },
-            // { label: 'Hardware Integration', href: '/services.html#hardware' },
-            // { label: 'Implementation', href: '/services.html#implementation' }
-            // ]
-        },
-        /* prefix: also mark active on sub-pages, e.g. /team-simon.html */
-        { label: 'Team', href: '/team.html', prefix: '/team' }
+        { label: 'Media', href: '/media.html' },
+        { label: 'Team', href: '/team.html' }
     ];
 
     var X_PATH = 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z';
@@ -91,7 +53,7 @@
         '    overflow-y: auto;',
         '    overscroll-behavior: contain;',
         '    -webkit-overflow-scrolling: touch;',
-        '    background: #0a0a0f;',
+        '    background: #000;',
         '    flex-direction: column;',
         '    align-items: stretch;',
         '    gap: 0;',
@@ -99,7 +61,9 @@
         '    border-bottom: 1px solid rgba(255, 255, 255, 0.1);',
         '  }',
         '  .nav-links.active { display: flex; }',
-        '  .nav-link { width: 100%; padding: 0.85rem 1.25rem; }',
+        '  .nav-link { width: 100%; padding: 0.85rem 1.25rem; border-radius: 0; }',
+        '  .nav-link.active { box-shadow: inset 3px 0 0 #d08cf2; }',
+        '  .nav-icon { width: 100%; justify-content: flex-start; padding: 0.85rem 1.25rem; }',
         /* Collapsed by default; only an .open section reveals its children. */
         '  .dropdown-menu {',
         '    display: none;',
@@ -110,11 +74,10 @@
         '  }',
         '  .nav-dropdown.open > .dropdown-menu { display: block; }',
         '  .nav-dropdown > .nav-link::after { margin-left: auto; }',
-        '  .nav-dropdown.open > .nav-link::after { transform: rotate(180deg); }',
+        '  .nav-dropdown.open > .nav-link::after { transform: translateY(1px) rotate(225deg); }',
         '  .dropdown-item { padding: 0.6rem 1.25rem 0.6rem 2.25rem; }',
         '  .dropdown-overview { display: block; }',
         '  .mobile-menu-btn { display: flex; }',
-        '  .github-btn { display: none; }',
         '}'
     ].join('\n');
 
@@ -139,8 +102,8 @@
 
     function iconLink(path, cls, href, title, text) {
         return '<a href="' + href + '" class="' + cls + '" target="_blank" rel="noopener"' +
-            (title ? ' title="' + esc(title) + '"' : '') + '>' +
-            '<svg viewBox="0 0 24 24" fill="currentColor"><path d="' + path + '"/></svg>' +
+            (title ? ' title="' + esc(title) + '"' + (text ? '' : ' aria-label="' + esc(title) + '"') : '') + '>' +
+            '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + path + '"/></svg>' +
             (text || '') + '</a>';
     }
 
@@ -169,22 +132,40 @@
                    a reachable link of its own. Hidden on desktop. */
                 '<a href="' + link.href + '" class="dropdown-item dropdown-overview">Overview</a>';
             link.items.forEach(function (item) {
-                html += '<a href="' + item.href + '" class="dropdown-item">' + esc(item.label) + '</a>';
+                html += '<a href="' + item.href + '" class="dropdown-item"' +
+                    (item.external ? ' target="_blank" rel="noopener"' : '') + '>' + esc(item.label) + '</a>';
             });
             html += '</div></div>';
         });
 
-        html += iconLink(X_PATH, 'nav-link nav-icon', 'https://x.com/zknoxHQ', 'X/Twitter') +
+        html += iconLink(X_PATH, 'nav-link nav-icon', 'https://x.com/zknoxHQ', 'ZKNOX on X') +
+            iconLink(GH_PATH, 'nav-link nav-icon', 'https://github.com/ZKNoxHQ', 'ZKNOX on GitHub') +
             '</div>' +
-            iconLink(GH_PATH, 'github-btn', 'https://github.com/ZKNoxHQ', null, 'GitHub') +
             '<button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false">' +
             '<span></span><span></span><span></span></button>' +
             '</div>';
         return html;
     }
 
+    /* Footer: the ZKNOX mark, the X and GitHub logos, and the copyright. */
+    function renderFooter() {
+        return '<div class="footer-container">' +
+            '<a href="/" class="footer-mark" aria-label="ZKNOX home">' +
+            '<img src="/zknox-mark.svg" alt="" width="38" height="38"></a>' +
+            '<div class="footer-icons">' +
+            iconLink(X_PATH, 'footer-icon', 'https://x.com/zknoxHQ', 'ZKNOX on X') +
+            iconLink(GH_PATH, 'footer-icon', 'https://github.com/ZKNoxHQ', 'ZKNOX on GitHub') +
+            '</div>' +
+            '<p class="footer-copy">© ' + new Date().getFullYear() + ' ZKNOX. All rights reserved.</p>' +
+            '</div>';
+    }
+
     function mount() {
         injectCss();
+
+        Array.prototype.forEach.call(document.querySelectorAll('footer[data-zknox-footer]'), function (host) {
+            host.innerHTML = renderFooter();
+        });
 
         Array.prototype.forEach.call(document.querySelectorAll('nav[data-zknox-nav]'), function (host) {
             host.innerHTML = render();

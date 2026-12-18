@@ -39,61 +39,45 @@ and `ZKNoxHQ/7702_Unchained`, each at a commit pinned in `sideloader.html`.
 ```
 website/
 │
-├── index.html              # Homepage
+├── index.html              # Home
+├── demo.html               # Demo: Ledger official apps, Ledger ZKNOX apps, Rust Railgun wallet, PQ 4337 wallet
+├── media.html              # Timeline, newest first: one entry per event, talk videos embedded
+├── team.html               # The three of us, one page
+├── 404.html                # Not-found page; also redirects the old page addresses
+│
+├── official-apps.html      # Ledger official apps (engine: ZKNOX Blue) - official app installer
+├── sideloader.html         # Ledger ZKNOX apps (engine: ZKNOX Orange) - sideloader
+├── unchained.html          # 7702 Unchained - EIP-7702 delegation UI (linked from the Ledger ZKNOX apps catalog)
+│
 ├── styles.css              # Global stylesheet
-├── nav.js                  # Shared navigation (all pages)
-├── official-apps.html      # ZKNOX Blue - Official App Installer UI
-├── sideloader.html         # ZKNOX Orange - Sideloader UI
-├── unchained.html          # 7702 Unchained - EIP-7702 delegation UI
-├── README.md               # This file
+├── nav.js                  # Shared navigation and footer (all pages)
+├── fonts/                  # Self-hosted Archivo + IBM Plex Mono (SIL OFL, see fonts/OFL.txt)
+│
+├── zknox-mark.svg          # Logo symbol, square, transparent (hero, footer)
+├── zknox-mark.png          # Logo symbol on black, 1024x1024 (social previews, avatars)
+├── favicon.svg             # Logo symbol on black
+├── apple-touch-icon.png    # 180x180
+├── zknox-logo.png          # Wordmark + symbol (navigation)
+├── photo-*.png             # Team photos
+├── partner-*               # Partner logos
+├── logos/                  # Event logos for the Media timeline (white, shown on black tiles)
 │
 ├── zknox-blue/             # ZKNOX Blue - engine (submodule ZKNoxHQ/ZKNOXblue)
-│   ├── dist/               # Bundled JavaScript
-│   ├── src/                # Source modules
-│   └── README.md
-│
-├── zknox-orange/           # ZKNOX Orange - engine & app catalog (submodule ZKNoxHQ/ZKNOXorange)
-│   ├── apps/               # Prebuilt Ledger apps (.hex, .map, Makefile)
-│   ├── dist/               # Bundled JavaScript
-│   ├── src/                # Source modules
-│   └── README.md
-│
-├── Technologies/
-│   ├── technologies.html   # Technologies overview
-│   ├── tech-pqc.html       # Post-Quantum Cryptography
-│   ├── tech-zk.html        # Zero Knowledge
-│   ├── tech-ecc.html       # Elliptic Curves
-│   ├── tech-mpc.html       # Multi-Party Computation
-│   └── tech-hw.html        # Hardware Wallets
-│
-├── Products/
-│   └── products.html       # Products & services
-│
-├── Research/
-│   ├── research.html       # Research overview
-│   ├── blog.html           # Blog (links to zknox.eth.limo)
-│   ├── papers.html         # Academic papers & patents
-│   ├── eips.html           # Ethereum Improvement Proposals
-│   ├── talks.html          # Talks & presentations
-│   └── hackathons.html     # Hackathon projects
-│
-├── Demo/
-│   ├── demo-pqbip39.html   # Post-Quantum BIP39 Demo
-│   └── demo-zk-hardware.html # ZK Hardware Demo
-│
-├── Team/
-│   ├── team.html           # Team overview
-│   ├── team-nicolas.html   # Nicolas Bacca profile
-│   ├── team-renaud.html    # Renaud Dubois profile
-│   └── team-simon.html     # Simon Masson profile
-│
-└── Assets/
-    ├── zknox-logo.png      # Navigation logo
-    ├── hero-image.png      # Homepage hero image
-    ├── photo-nicolas.png   # Team photo
-    ├── photo-renaud.png    # Team photo
-    └── photo-simon.png     # Team photo
+└── zknox-orange/           # ZKNOX Orange - engine & app catalog (submodule ZKNoxHQ/ZKNOXorange)
 ```
+
+## Editing content
+
+- **Navigation and footer** are defined once in `nav.js` (`LINKS`, `renderFooter`).
+- **Media**: one `<li class="moment">` per event in `media.html`, newest first under its year;
+  the month is written only on the first event of that month.
+  - A talk is a `<figure class="video">` inside its event, with the YouTube id in `data-yt`.
+    The player loads only when someone presses play.
+  - Slides: drop the PDF in `slides/` and add a link under the talk's title.
+  - Logos: put a white logo in `logos/` and replace the item's `<span class="event-name">…</span>`
+    with `<img src="logos/NAME.svg" alt="…">`. EthCC and ETHGlobal still show their name as text.
+- **Old addresses** (`research.html`, `talks.html`, `team-simon.html`, ...) are sent to
+  their new place by the small redirect map in `404.html`.
 
 ## Tools
 
@@ -117,40 +101,28 @@ at the site root; the `zknox-orange/` submodule supplies the JS bundle and the a
 
 | Page | Description |
 |------|-------------|
-| `index.html` | Homepage with hero, services overview, and CTAs |
-| `official-apps.html` | ZKNOX Blue installer (reads `zknox-blue/`) |
-| `sideloader.html` | ZKNOX Orange sideloader (reads `zknox-orange/`) |
+| `index.html` | Home: hero, what we do, partners |
+| `demo.html` | Ledger official apps, Ledger ZKNOX apps, Rust Railgun wallet and PQ 4337 wallet |
+| `official-apps.html` | Ledger official apps installer (ZKNOX Blue engine, reads `zknox-blue/`) |
+| `sideloader.html` | Ledger ZKNOX apps sideloader (ZKNOX Orange engine, reads `zknox-orange/`) |
 | `unchained.html` | 7702 Unchained EIP-7702 delegation tool |
-| `technologies.html` | Overview of core technology areas |
-| `tech-pqc.html` | Post-Quantum Cryptography (ML-DSA, Falcon, PQbeat) |
-| `tech-zk.html` | Zero Knowledge proofs and circuits |
-| `tech-ecc.html` | Elliptic Curve implementations |
-| `tech-mpc.html` | Multi-Party Computation |
-| `tech-hw.html` | Hardware wallet development |
-| `products.html` | Cryptographic libraries, smart contracts, ZK circuits |
-| `research.html` | Research hub with links to all research sections |
-| `blog.html` | Technical blog (external: zknox.eth.limo) |
-| `papers.html` | Academic publications and patents |
-| `eips.html` | EIP-8051 (ML-DSA) and EIP-8052 (Falcon) |
-| `talks.html` | Conference presentations |
-| `hackathons.html` | ETHGlobal projects (PQKINGS, ZKIPPER, FROSTGUN) |
-| `team.html` | Team overview with 3 experts |
-| `team-*.html` | Individual team member profiles |
+| `media.html` | Talks (with embedded videos) and hackathons, newest first |
+| `team.html` | Nicolas, Renaud and Simon |
 
 ## Tech Stack
 
 - Pure HTML5 & CSS3
 - JavaScript (ES Modules) for tools
-- Fonts: Source Sans 3, IBM Plex Mono (Google Fonts)
+- Fonts: Archivo (variable) and IBM Plex Mono, self-hosted in `fonts/`
 - Responsive design (mobile-first)
 - WebHID API for Ledger communication
 
 ## Design
 
-- Light theme with violet accents (#a78bfa)
-- Black navigation bar
-- Consistent card-based layouts
-- Grayscale → color hover effects on team photos
+- Black band at the top of every page (nav + title), white content below
+- Brand violet from the logo: `#730093`, with `#d08cf2` for violet on black
+- Archivo, wide and heavy for headings (echoing the wordmark), regular for text
+- Hairline-ruled lists rather than cards; one accent colour per tool (blue for Ledger official apps, orange for Ledger ZKNOX apps)
 
 ## External Links
 
@@ -162,4 +134,4 @@ at the site root; the `zknox-orange/` submodule supplies the JS bundle and the a
 
 ## License
 
-© 2025 ZKNOX. All rights reserved.
+© 2026 ZKNOX. All rights reserved.
