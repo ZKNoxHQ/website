@@ -48,6 +48,7 @@ website/
 │
 ├── official-apps.html      # Ledger official apps (engine: ZKNOX Blue) - official app installer
 ├── sideloader.html         # ZKNOX hardware apps (engine: ZKNOX Orange) - sideloader
+├── bunker.html             # ZKNOX bunker teaser: shows zknox-bunker.jpg (Demo menu)
 ├── unchained.html          # 7702 Unchained - EIP-7702 delegation UI (linked from the ZKNOX hardware apps catalog)
 │
 ├── styles.css              # Global stylesheet

@@ -927,6 +927,45 @@ a.video-frame:hover img {
     background: var(--paper);
 }
 
+/* ZKNOX bunker teaser: the vault image beside its announcement */
+.bunker {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: center;
+}
+
+.bunker-image {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    justify-self: end;
+    border-radius: 20px;
+}
+
+.bunker-text p {
+    margin-top: 0.8rem;
+    color: var(--ink-2);
+    font-size: 1.15rem;
+}
+
+/* Labels styled like .moment-links pills, but not links.
+   .tag-off greys out one that is not there yet. */
+.tags span {
+    padding: 0.25rem 0.85rem;
+    border: 1px solid var(--violet);
+    border-radius: 999px;
+    color: var(--violet);
+    font-size: 0.88rem;
+    font-weight: 650;
+}
+
+.tags .tag-off {
+    border-color: var(--line);
+    color: var(--ink-3);
+}
+
 /* The installer spans the row; the wallets that use its apps sit below it */
 .tool-wide {
     grid-column: 1 / -1;
@@ -1258,6 +1297,15 @@ footer {
     .videos,
     .talks {
         grid-template-columns: 1fr;
+    }
+
+    .bunker {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .bunker-image {
+        justify-self: center;
     }
 }
 
