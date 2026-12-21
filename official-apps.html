@@ -3,10 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZKNOX Blue | ZKNOX</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Ledger official apps | ZKNOX</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <style>
         /* Page-specific styles. Everything shared with the rest of the site
@@ -473,6 +471,7 @@
             color: var(--text-secondary);
             font-size: 0.9rem;
         }
+        .info-banner a { color: var(--accent-primary); font-weight: 600; }
     </style>
     <script src="/nav.js" defer></script>
 </head>
@@ -481,16 +480,16 @@
     <nav data-zknox-nav></nav>
 
     <!-- Hero Section -->
-    <header class="hero">
+    <header class="hero hero-tool">
         <div class="hero-container">
-            <div class="hero-image">
-                <img src="zknox-blue/zknox-blue.jpg" alt="ZKNOX Blue">
-            </div>
             <div class="hero-content">
-                <h1>ZKNOX Blue</h1>
+                <h1>Ledger official apps</h1>
                 <p class="hero-lead">
                     Install and manage genuine Ledger apps on your hardware wallet.
                 </p>
+            </div>
+            <div class="hero-image">
+                <img src="zknox-blue/zknox-blue.jpg" alt="" width="800" height="800">
             </div>
         </div>
     </header>
@@ -499,7 +498,8 @@
         <div class="container">
             <div class="info-banner">
                 <h3>🔒 HSM-Powered Installation</h3>
-                <p>Apps are installed using Ledger's genuine HSM infrastructure. Your device communicates directly with Ledger's secure servers—no private keys are exposed.</p>
+                <p>Apps are installed using Ledger's genuine HSM infrastructure. Your device communicates directly with Ledger's secure servers—no private keys are exposed.
+                    To sideload our apps or your own builds, use <a href="sideloader.html">this tool</a>.</p>
             </div>
     
             <div class="controls">
@@ -618,14 +618,7 @@
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <p class="footer-copy">Copyright © 2025 <a href="index.html">ZKNOX</a> All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <footer data-zknox-footer></footer>
 
     <script type="module">
         // Import transport from bundle
@@ -937,7 +930,7 @@
                                                 log(`⚠️ FIRMWARE UPDATE REQUIRED`, 'error');
                                                 log(`Apps are available for firmware ${fwInfo.version}`, 'warning');
                                                 log(`Your device has firmware ${deviceInfo.version}`, 'warning');
-                                                log(`Update the firmware first with ZKNOX Orange: <a href="https://zknox.com/sideloader.html">zknox.com/sideloader.html</a> (section Firmware)`, 'warning');
+                                                log(`Update the firmware first with ZKNOX hardware apps: <a href="https://zknox.com/sideloader.html">zknox.com/sideloader.html</a> (section Firmware)`, 'warning');
                                             }
                                         }
                                     }
@@ -1196,7 +1189,7 @@
                 log(`❌ Cannot install apps - firmware update required!`, 'error');
                 log(`Your device: firmware ${deviceInfo.version}`, 'warning');
                 log(`Apps require: firmware ${window.appsFirmwareVersion}`, 'warning');
-                log(`Update the firmware first with ZKNOX Orange (zknox.com/sideloader.html, section Firmware).`, 'info');
+                log(`Update the firmware first with ZKNOX hardware apps (zknox.com/sideloader.html, section Firmware).`, 'info');
                 return;
             }
             

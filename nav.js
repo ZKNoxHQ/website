@@ -1,7 +1,8 @@
-/* ZKNOX shared navigation — single source of truth for every page.
+/* ZKNOX shared navigation and footer — single source of truth for every page.
  *
  * Usage on any page (including the tool repos served from this origin):
  *     <nav data-zknox-nav></nav>
+ *     <footer data-zknox-footer></footer>
  *     <script src="/nav.js" defer></script>
  *
  * All hrefs are root-relative so they resolve identically from the site root
@@ -17,55 +18,17 @@
     var MOBILE = '(max-width: 900px)';
 
     var LINKS = [
-        { label: 'Home', href: '/' },
+        { label: 'Services', href: '/services.html' },
         {
-            label: 'Technologies', href: '/technologies.html', items: [
-                { label: 'Elliptic Curves', href: '/tech-ecc.html' },
-                { label: 'Hardware Wallets', href: '/tech-hw.html' },
-                { label: 'MPC', href: '/tech-mpc.html' },
-                { label: 'Post-Quantum Cryptography', href: '/tech-pqc.html' },
-                { label: 'Zero Knowledge', href: '/tech-zk.html' }
+            label: 'Demo', href: '/demo.html', items: [
+                { label: 'ZKNOX hardware apps', href: '/sideloader.html' },
+                { label: 'Rust Railgun wallet', href: 'https://railgun-hardware.netlify.app/', external: true },
+                { label: 'PQ 4337 wallet', href: 'https://pq4337.netlify.app/', external: true }
             ]
         },
-        {
-            label: 'Products', href: '/products.html',
-            // items: [
-            //     { label: 'Cryptographic Libraries', href: '/products.html#libraries' },
-            //     { label: 'Hardware Integration', href: '/products.html#hardware' },
-            //     { label: 'Smart Contracts', href: '/products.html#contracts' },
-            //     { label: 'ZK Circuits', href: '/products.html#zk' }
-            // ]
-        },
-        {
-            label: 'Tools', href: '/tools.html', items: [
-                { label: 'ZKNOX Blue', href: '/official-apps.html' },
-                { label: 'ZKNOX Orange', href: '/sideloader.html' },
-                // { label: '7702 Unchained', href: '/unchained.html' },
-                { label: 'PQBIP39', href: '/demo-pqbip39.html' },
-                // { label: 'ZK-Hardware', href: '/demo-zk-hardware.html' },
-                { label: 'Faucet', href: '/faucet.html' }
-            ]
-        },
-        {
-            label: 'Research', href: '/research.html', items: [
-                { label: 'Blog', href: '/blog.html' },
-                { label: 'EIPs', href: '/eips.html' },
-                { label: 'Hackathons', href: '/hackathons.html' },
-                { label: 'Papers', href: '/papers.html' },
-                { label: 'Talks', href: '/talks.html' }
-            ]
-        },
-        {
-            label: 'Services', href: '/services.html',
-            // items: [
-            // { label: 'Audits', href: '/services.html#audits' },
-            // { label: 'Design', href: '/services.html#design' },
-            // { label: 'Hardware Integration', href: '/services.html#hardware' },
-            // { label: 'Implementation', href: '/services.html#implementation' }
-            // ]
-        },
-        /* prefix: also mark active on sub-pages, e.g. /team-simon.html */
-        { label: 'Team', href: '/team.html', prefix: '/team' }
+        { label: 'Blog', href: 'https://zknox.eth.limo/', external: true },
+        { label: 'Media', href: '/media.html' },
+        { label: 'Team', href: '/team.html' }
     ];
 
     var X_PATH = 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z';
@@ -75,46 +38,76 @@
        page's own stylesheet and wins on equal specificity — this is what lets
        the website and both tool repos share one mobile behaviour. */
     var CSS = [
-        /* The per-section "Overview" link only exists on mobile, where tapping
-           the section header expands it instead of navigating. */
-        '.dropdown-overview { display: none; }',
         /* Page must not scroll behind an open menu, or the swipe goes to the
            page instead of the menu. */
         'body.nav-open { overflow: hidden; }',
+        '.nav-backdrop { display: none; }',
         '@media ' + MOBILE + ' {',
+        /* Drawer: slides in from the right edge, over a dimmed page. It stays
+           display:flex so the slide can animate; visibility keeps the closed
+           drawer's links out of the tab order. */
         '  .nav-links {',
-        '    display: none;',
+        '    display: flex;',
         '    position: fixed;',
-        '    top: 70px; left: 0; right: 0;',
-        '    max-height: calc(100vh - 70px);',
-        '    max-height: calc(100dvh - 70px);',
+        '    top: 70px; right: 0; bottom: 0;',
+        '    width: min(320px, 85vw);',
         '    overflow-y: auto;',
         '    overscroll-behavior: contain;',
         '    -webkit-overflow-scrolling: touch;',
-        '    background: #0a0a0f;',
+        '    background: #000;',
         '    flex-direction: column;',
         '    align-items: stretch;',
         '    gap: 0;',
         '    padding: 0.5rem 0 1.5rem;',
-        '    border-bottom: 1px solid rgba(255, 255, 255, 0.1);',
+        '    border-left: 1px solid rgba(255, 255, 255, 0.1);',
+        '    z-index: 2;',
+        '    transform: translateX(100%);',
+        '    visibility: hidden;',
+        '    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.28s;',
         '  }',
-        '  .nav-links.active { display: flex; }',
-        '  .nav-link { width: 100%; padding: 0.85rem 1.25rem; }',
-        /* Collapsed by default; only an .open section reveals its children. */
+        '  .nav-links.active {',
+        '    transform: none;',
+        '    visibility: visible;',
+        '    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);',
+        '  }',
+        '  .nav-backdrop {',
+        '    display: block;',
+        '    position: fixed;',
+        '    top: 70px; left: 0; right: 0; bottom: 0;',
+        '    background: rgba(0, 0, 0, 0.55);',
+        '    z-index: 1;',
+        '    opacity: 0;',
+        '    visibility: hidden;',
+        '    transition: opacity 0.28s ease, visibility 0s linear 0.28s;',
+        '  }',
+        '  .nav-links.active ~ .nav-backdrop {',
+        '    opacity: 1;',
+        '    visibility: visible;',
+        '    transition: opacity 0.28s ease;',
+        '  }',
+        /* The three bars turn into a cross while the drawer is open. */
+        '  .mobile-menu-btn span { transition: transform 0.25s ease, opacity 0.2s ease; }',
+        '  .mobile-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }',
+        '  .mobile-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }',
+        '  .mobile-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }',
+        '  .nav-link { width: 100%; padding: 0.85rem 1.25rem; border-radius: 0; }',
+        '  .nav-link.active { box-shadow: inset 3px 0 0 #d08cf2; }',
+        '  .nav-icon { width: 100%; justify-content: flex-start; padding: 0.85rem 1.25rem; }',
+        /* Sections are short, so their children are always listed under the
+           header, which links to the section page like any other entry. */
         '  .dropdown-menu {',
-        '    display: none;',
+        '    display: block;',
         '    position: static;',
         '    opacity: 1; visibility: visible; transform: none;',
         '    background: transparent; border: none; box-shadow: none;',
         '    min-width: 0; padding: 0 0 0.5rem;',
         '  }',
-        '  .nav-dropdown.open > .dropdown-menu { display: block; }',
-        '  .nav-dropdown > .nav-link::after { margin-left: auto; }',
-        '  .nav-dropdown.open > .nav-link::after { transform: rotate(180deg); }',
+        '  .nav-dropdown > .nav-link::after { display: none; }',
         '  .dropdown-item { padding: 0.6rem 1.25rem 0.6rem 2.25rem; }',
-        '  .dropdown-overview { display: block; }',
         '  .mobile-menu-btn { display: flex; }',
-        '  .github-btn { display: none; }',
+        '}',
+        '@media (prefers-reduced-motion: reduce) {',
+        '  .nav-links, .nav-backdrop, .mobile-menu-btn span { transition: none !important; }',
         '}'
     ].join('\n');
 
@@ -139,8 +132,8 @@
 
     function iconLink(path, cls, href, title, text) {
         return '<a href="' + href + '" class="' + cls + '" target="_blank" rel="noopener"' +
-            (title ? ' title="' + esc(title) + '"' : '') + '>' +
-            '<svg viewBox="0 0 24 24" fill="currentColor"><path d="' + path + '"/></svg>' +
+            (title ? ' title="' + esc(title) + '"' + (text ? '' : ' aria-label="' + esc(title) + '"') : '') + '>' +
+            '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + path + '"/></svg>' +
             (text || '') + '</a>';
     }
 
@@ -159,73 +152,79 @@
             var cls = 'nav-link' + (active ? ' active' : '');
 
             if (!link.items) {
-                html += '<a href="' + link.href + '" class="' + cls + '">' + esc(link.label) + '</a>';
+                html += '<a href="' + link.href + '" class="' + cls + '"' +
+                    (link.external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(link.label) + '</a>';
                 return;
             }
             html += '<div class="nav-dropdown">' +
                 '<a href="' + link.href + '" class="' + cls + '">' + esc(link.label) + '</a>' +
-                '<div class="dropdown-menu">' +
-                /* Mobile-only: the section header toggles, so its own page needs
-                   a reachable link of its own. Hidden on desktop. */
-                '<a href="' + link.href + '" class="dropdown-item dropdown-overview">Overview</a>';
+                '<div class="dropdown-menu">';
             link.items.forEach(function (item) {
-                html += '<a href="' + item.href + '" class="dropdown-item">' + esc(item.label) + '</a>';
+                html += '<a href="' + item.href + '" class="dropdown-item"' +
+                    (item.external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(item.label) + '</a>';
             });
             html += '</div></div>';
         });
 
-        html += iconLink(X_PATH, 'nav-link nav-icon', 'https://x.com/zknoxHQ', 'X/Twitter') +
+        html += iconLink(X_PATH, 'nav-link nav-icon', 'https://x.com/zknoxHQ', 'ZKNOX on X') +
+            iconLink(GH_PATH, 'nav-link nav-icon', 'https://github.com/ZKNoxHQ', 'ZKNOX on GitHub') +
             '</div>' +
-            iconLink(GH_PATH, 'github-btn', 'https://github.com/ZKNoxHQ', null, 'GitHub') +
             '<button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false">' +
             '<span></span><span></span><span></span></button>' +
+            '<div class="nav-backdrop" aria-hidden="true"></div>' +
             '</div>';
         return html;
     }
 
+    /* Footer: the ZKNOX mark, the X and GitHub logos, and the copyright. */
+    function renderFooter() {
+        return '<div class="footer-container">' +
+            '<a href="/" class="footer-mark" aria-label="ZKNOX home">' +
+            '<img src="/zknox-mark.svg" alt="" width="38" height="38"></a>' +
+            '<div class="footer-icons">' +
+            iconLink(X_PATH, 'footer-icon', 'https://x.com/zknoxHQ', 'ZKNOX on X') +
+            iconLink(GH_PATH, 'footer-icon', 'https://github.com/ZKNoxHQ', 'ZKNOX on GitHub') +
+            '</div>' +
+            '<p class="footer-copy">© ' + new Date().getFullYear() + ' ZKNOX. All rights reserved.</p>' +
+            '</div>';
+    }
+
     function mount() {
         injectCss();
+
+        Array.prototype.forEach.call(document.querySelectorAll('footer[data-zknox-footer]'), function (host) {
+            host.innerHTML = renderFooter();
+        });
 
         Array.prototype.forEach.call(document.querySelectorAll('nav[data-zknox-nav]'), function (host) {
             host.innerHTML = render();
 
             var btn = host.querySelector('.mobile-menu-btn');
             var links = host.querySelector('.nav-links');
-            var isMobile = function () { return window.matchMedia(MOBILE).matches; };
-
             function setOpen(open) {
                 links.classList.toggle('active', open);
                 btn.setAttribute('aria-expanded', open ? 'true' : 'false');
                 document.body.classList.toggle('nav-open', open);
-                if (!open) collapseAll();
-            }
-
-            function collapseAll(except) {
-                Array.prototype.forEach.call(host.querySelectorAll('.nav-dropdown'), function (d) {
-                    if (d !== except) d.classList.remove('open');
-                });
             }
 
             btn.addEventListener('click', function () {
                 setOpen(!links.classList.contains('active'));
             });
 
-            links.addEventListener('click', function (e) {
-                var a = e.target.closest('a');
-                if (!a) return;
-
-                /* On mobile a section header expands its subsection rather than
-                   navigating; "Overview" inside it goes to the section page. */
-                var parent = a.parentElement;
-                if (isMobile() && parent && parent.classList.contains('nav-dropdown') &&
-                    a.classList.contains('nav-link')) {
-                    e.preventDefault();
-                    var willOpen = !parent.classList.contains('open');
-                    collapseAll(parent);
-                    parent.classList.toggle('open', willOpen);
-                    return;
+            /* Tapping the dimmed page or pressing Escape closes the drawer. */
+            host.querySelector('.nav-backdrop').addEventListener('click', function () {
+                setOpen(false);
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && links.classList.contains('active')) {
+                    setOpen(false);
+                    btn.focus();
                 }
-                /* Any real navigation closes the menu, so #anchor targets are
+            });
+
+            links.addEventListener('click', function (e) {
+                if (!e.target.closest('a')) return;
+                /* Any navigation closes the menu, so #anchor targets are
                    not left hidden behind it. */
                 setOpen(false);
             });

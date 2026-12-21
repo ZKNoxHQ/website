@@ -4,118 +4,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Team | ZKNOX</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="The three cryptographers and hardware security engineers behind ZKNOX.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <script src="/nav.js" defer></script>
 </head>
 <body>
-    <!-- Navigation -->
     <nav data-zknox-nav></nav>
 
-    <!-- Page Header -->
     <header class="page-header">
         <div class="container">
-            <div class="breadcrumb">
-                <a href="index.html">Home</a>
-                <span>/</span>
-                <span>Team</span>
-            </div>
-            <h1>The Team</h1>
+            <h1>Team</h1>
             <p class="lead">
-                Three experts with 50+ years of combined experience in hardware security, 
-                cryptography, and blockchain technology.
+                Three people, decades of building and breaking secure hardware and cryptography.
             </p>
         </div>
     </header>
 
-    <!-- Main Content -->
     <main>
-        <section class="content-section" style="background: var(--bg-secondary);">
-            <div class="container" style="max-width: 1140px;">
-                <div class="team-grid">
-                    
-                    <a href="team-nicolas.html" class="team-card">
-                        <div class="team-avatar">
-                            <img src="photo-nicolas.png" alt="Nicolas Bacca">
-                        </div>
-                        <h3>Nicolas Bacca</h3>
-                        <div class="team-role">Co-founder</div>
-                        <p class="team-bio">
-                            Co-founder and ex-CTO of the unicorn Ledger, with 25+ years of experience 
-                            in building and breaking secure solutions. Realizations include giving birth 
-                            to Nano, Ledger's best seller.
-                        </p>
-                        <span class="team-link">Learn more →</span>
-                    </a>
+        <section class="block">
+            <div class="container team">
+                <article class="person" id="nicolas">
+                    <img src="photo-nicolas.png" alt="Nicolas Bacca" width="112" height="112">
+                    <h2>Nicolas Bacca</h2>
+                    <p class="person-role">Co-founder</p>
+                    <p class="person-bio">
+                        Co-founder and ex-CTO of the unicorn Ledger, with 25+ years of experience
+                        in building and breaking secure solutions. Realizations include giving birth
+                        to Nano, Ledger's best seller.
+                    </p>
+                </article>
 
-                    <a href="team-renaud.html" class="team-card">
-                        <div class="team-avatar">
-                            <img src="photo-renaud.png" alt="Renaud Dubois">
-                        </div>
-                        <h3>Renaud Dubois</h3>
-                        <div class="team-role">Co-founder</div>
-                        <p class="team-bio">
-                            Cryptologist with 20 years of experience (Thales Defense, Ledger). 
-                            Realizations include several publications and patents, and delivering 
-                            the fastest generic ECC implementations, including passkeys integrated 
-                            in Coinbase Smart Wallet.
-                        </p>
-                        <span class="team-link">Learn more →</span>
-                    </a>
+                <article class="person" id="renaud">
+                    <img src="photo-renaud.png" alt="Renaud Dubois" width="112" height="112">
+                    <h2>Renaud Dubois</h2>
+                    <p class="person-role">Co-founder</p>
+                    <p class="person-bio">
+                        Cryptologist with 20 years of experience (Thales Defense, Ledger).
+                        Realizations include several publications and patents, and delivering
+                        the fastest generic ECC implementations, including passkeys integrated
+                        in Coinbase Smart Wallet.
+                    </p>
+                </article>
 
-                    <a href="team-simon.html" class="team-card">
-                        <div class="team-avatar">
-                            <img src="photo-simon.png" alt="Simon Masson">
-                        </div>
-                        <h3>Simon Masson</h3>
-                        <div class="team-role">Cryptographer</div>
-                        <p class="team-bio">
-                            Cryptologist with 8 years of experience (Thales, Anoma). 
-                            Realizations include several publications including Bandersnatch, 
-                            a fast embedded curve for ECDSA verification circuit.
-                        </p>
-                        <span class="team-link">Learn more →</span>
-                    </a>
-
-                </div>
+                <article class="person" id="simon">
+                    <img src="photo-simon.png" alt="Simon Masson" width="112" height="112">
+                    <h2>Simon Masson</h2>
+                    <p class="person-role">Cryptographer</p>
+                    <p class="person-bio">
+                        Cryptologist with 8 years of experience (Thales, Anoma).
+                        Realizations include several publications including Bandersnatch,
+                        a fast embedded curve for ECDSA verification circuit.
+                    </p>
+                </article>
             </div>
         </section>
 
-        <section class="cta-section">
-            <div class="container">
-                <h2>Join the Journey</h2>
-                <p>
-                    We're building the future of hardware security and cryptography. 
-                    Follow our progress and reach out if you'd like to collaborate.
-                </p>
-                <div class="cta-buttons">
-                    <a href="https://x.com/zknoxHQ" class="btn btn-primary" target="_blank">
-                        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
-                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                        </svg>
-                        Follow @zknoxHQ
-                    </a>
-                </div>
-            </div>
-        </section>
     </main>
 
-    <!-- Footer -->
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <p class="footer-copy">Copyright © 2025 <a href="index.html">ZKNOX</a> All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        function toggleMenu() {
-            document.querySelector('.nav-links').classList.toggle('active');
-        }
-    </script>
+    <footer data-zknox-footer></footer>
 </body>
 </html>

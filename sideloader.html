@@ -3,10 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZKNOX Orange | ZKNOX</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>ZKNOX hardware apps | ZKNOX</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <style>
         /* Page-specific styles. Everything shared with the rest of the site
@@ -68,7 +66,7 @@
         input:focus, select:focus, textarea:focus {
             outline: none;
             border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
+            box-shadow: 0 0 0 3px rgba(115, 0, 147, 0.12);
         }
         input[type="checkbox"] { width: auto; margin-right: 0.5rem; }
         .help { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
@@ -159,6 +157,7 @@
         }
         .info-banner h3 { margin: 0 0 0.5rem 0; color: var(--warning); font-size: 1rem; }
         .info-banner p { margin: 0; color: var(--text-secondary); font-size: 0.9rem; }
+        .info-banner a { color: var(--accent-primary); font-weight: 600; }
 
         /* Catalog Cards */
         .catalog-card {
@@ -173,7 +172,7 @@
             text-align: center;
         }
         .catalog-card:hover { border-color: var(--accent-primary); box-shadow: var(--shadow-md); transform: translateY(-2px); }
-        .catalog-card.active { border-color: var(--accent-primary); background: rgba(0, 102, 204, 0.05); box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15); }
+        .catalog-card.active { border-color: var(--accent-primary); background: rgba(115, 0, 147, 0.05); box-shadow: 0 0 0 3px rgba(115, 0, 147, 0.15); }
         /* Overrides styles.css .card-icon, which is a 48px box for SVG icons —
            here the icon is a plain emoji. */
         .catalog-card .card-icon { display: block; width: auto; height: auto; background: none; font-size: 2rem; margin-bottom: 0.5rem; }
@@ -189,17 +188,16 @@
     <nav data-zknox-nav></nav>
 
     <!-- Hero Section -->
-    <header class="hero">
+    <header class="hero hero-tool">
         <div class="hero-container">
-            <div class="hero-image">
-                <img src="zknox-orange/zknox-orange.jpg" alt="ZKNOX Orange">
-            </div>
             <div class="hero-content">
-                <h1>ZKNOX Orange</h1>
+                <h1>ZKNOX hardware apps</h1>
                 <p class="hero-lead">
                     Load custom applications onto your Ledger device in development mode. 
-                    Perfect for developers building and testing Ledger apps.
                 </p>
+            </div>
+            <div class="hero-image">
+                <img src="zknox-orange/zknox-orange.jpg" alt="" width="800" height="800">
             </div>
         </div>
     </header>
@@ -208,7 +206,8 @@
         <div class="container">
             <div class="info-banner">
                 <h3>⚠️ Development Mode</h3>
-                <p>This tool is intended for developers testing their own applications.</p>
+                <p>This tool is intended for developers testing their own applications.
+                    To install official Ledger apps from the browser, use <a href="official-apps.html">this tool</a>.</p>
             </div>
     
             <div class="section">
@@ -392,14 +391,7 @@
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <p class="footer-copy">Copyright © 2025 <a href="index.html">ZKNOX</a> All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <footer data-zknox-footer></footer>
 
     <script type="module">
         function log(msg, type = 'info') {

@@ -4,91 +4,71 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Demo | ZKNOX</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Try ZKNOX on a Ledger from the browser: install ZKNOX hardware apps, then try the Rust Railgun wallet and the PQ 4337 wallet.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <script src="/nav.js" defer></script>
 </head>
 <body>
-    <!-- Navigation -->
     <nav data-zknox-nav></nav>
 
-    <!-- Page Header -->
     <header class="page-header">
         <div class="container">
-            <div class="breadcrumb">
-                <a href="index.html">Home</a>
-                <span>/</span>
-                <span>Demo</span>
-            </div>
-            <h1>Interactive Demos</h1>
+            <h1>Demo</h1>
             <p class="lead">
-                Try our cryptographic technologies hands-on. These demos showcase our implementations 
-                running directly in your browser.
+                Try our work on hardware devices, from the browser: install apps, then use them with our demo wallets.
             </p>
         </div>
     </header>
 
-    <!-- Main Content -->
     <main>
-        <section class="content-section" style="background: var(--bg-secondary);">
-            <div class="container" style="max-width: 1140px;">
-                <div class="cards-grid">
-                    
-                    <a href="demo-pqbip39.html" class="card" style="text-decoration: none;">
-                        <div class="card-header">
-                            <div class="card-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="12" cy="12" r="3"/>
-                                    <path d="M12 1v6m0 6v10M1 12h6m6 0h10"/>
-                                    <circle cx="12" cy="12" r="10"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <h3>PQBIP39</h3>
-                        <p>
-                            Post-Quantum Key Derivation demo. Derive ML-DSA-44 and secp256k1 keys from a 
-                            hardware-bound passkey using the PQBIP39 standard. Fully recoverable via 24-word mnemonic.
+        <section class="block">
+            <div class="container">
+                <div class="tools">
+                    <article class="tool tool-wide">
+                        <h2>ZKNOX hardware apps</h2>
+                        <p class="tool-for">Sideloader, for developers only</p>
+                        <p class="tool-text">
+                            Load custom applications onto a Ledger device in development mode,
+                            to build and test your own apps.
                         </p>
-                        <span class="card-link">Try Demo →</span>
-                    </a>
+                        <ul>
+                            <li>Push a Custom CA and load your own .hex applications</li>
+                            <li>ZKNOX apps catalog, ready to install</li>
+                            <li>Firmware check and update without Ledger Live</li>
+                        </ul>
+                        <a href="sideloader.html" class="btn">Open ZKNOX hardware apps</a>
+                    </article>
 
-                    <a href="demo-zk-hardware.html" class="card" style="text-decoration: none;">
-                        <div class="card-header">
-                            <div class="card-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <rect x="2" y="6" width="20" height="12" rx="2"/>
-                                    <path d="M6 10h4M14 10h4M6 14h12"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <h3>ZK-Hardware</h3>
-                        <p>
-                            Zero-Knowledge proofs on hardware wallets. FROST threshold signatures and 
-                            Baby Jubjub EdDSA implementations for privacy-preserving blockchain applications.
+                    <article class="tool">
+                        <h2>Rust Railgun wallet</h2>
+                        <p class="tool-for">Uses the Privacy app</p>
+                        <p class="tool-text">
+                            Private Railgun transactions signed on your Ledger.
+                            Install the Privacy app first, from ZKNOX hardware apps.
                         </p>
-                        <span class="card-link">Coming Soon</span>
-                    </a>
+                        <a href="https://railgun-hardware.netlify.app/" class="btn" target="_blank" rel="noopener">Open the Rust Railgun wallet</a>
+                    </article>
 
+                    <article class="tool">
+                        <h2>PQ 4337 wallet</h2>
+                        <p class="tool-for">Uses the EC/ML-DSA app</p>
+                        <p class="tool-text">
+                            Hybrid ECDSA and ML-DSA signatures from your Ledger.
+                            Install the EC/ML-DSA app first, from ZKNOX hardware apps.
+                        </p>
+                        <a href="https://pq4337.netlify.app/" class="btn" target="_blank" rel="noopener">Open the PQ 4337 wallet</a>
+                    </article>
                 </div>
+                <p class="tools-note">
+                    These demos talk to the device over WebHID or Web Bluetooth, so they need Chrome or Edge.
+                </p>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <p class="footer-copy">Copyright © 2025 <a href="index.html">ZKNOX</a> All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        function toggleMenu() {
-            document.querySelector('.nav-links').classList.toggle('active');
-        }
-    </script>
+    <footer data-zknox-footer></footer>
 </body>
 </html>

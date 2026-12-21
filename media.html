@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media | ZKNOX</title>
+    <meta name="description" content="ZKNOX talks with their recordings and hackathon projects, newest first.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script src="/nav.js" defer></script>
+</head>
+<body>
+    <nav data-zknox-nav></nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Media</h1>
+            <p class="lead">
+                Our talks with their recordings and our hackathon projects, newest first.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Timeline, newest first: one <li class="moment"> per event, grouped by year.
+             The month is written only on the first event of each month.
+             A talk is a <figure class="video"> inside its event; data-yt is the YouTube id
+             (data-start: optional start time in seconds). Slides are a "Slides" link in its figcaption,
+             to the PDF in github.com/ZKNoxHQ/Communications. Talks without a recording go in a
+             <ul class="talks"> list (title, speaker, slides link) instead of video figures.
+             Logos live in logos/; an event without a logo file shows its name
+             (<span class="event-name">...</span>): replace it with <img src="logos/NAME.svg" alt="...">.
+             A logo with dark artwork goes on a white tile: add moment-logo-light to its .moment-logo. -->
+        <section class="block">
+            <div class="container timeline">
+                <h2 class="timeline-year">2026</h2>
+                <ol class="moments">
+                    <li class="moment moment-hackathon">
+                        <time class="moment-date" datetime="2026-11">Nov</time>
+                        <div class="moment-logo moment-logo-light"><img src="logos/ethglobal-mumbai.png" alt="ETHGlobal Mumbai" width="764" height="261"></div>
+                        <div class="moment-body">
+                            <p class="moment-kind">Hackathon</p>
+                            <h3>RailBao</h3>
+                            <p class="moment-meta">ETHGlobal Mumbai</p>
+                            <div class="moment-links"><a href="https://ethglobal.com/showcase/railbao-1gz22" target="_blank" rel="noopener">Showcase</a></div>
+                        </div>
+                    </li>
+                    <li class="moment moment-talk">
+                        <div class="moment-logo"><img src="logos/devcon-8.svg" alt="Devcon 8 India" width="149" height="64"></div>
+                        <div class="moment-body">
+                            <p class="moment-kind">Talks</p>
+                            <h3>Devcon 8, Mumbai</h3>
+                            <div class="videos">
+                                <figure class="video">
+                                    <a class="video-frame" href="https://www.youtube.com/watch?v=ofB1sgNUKVg" data-yt="ofB1sgNUKVg" target="_blank" rel="noopener" aria-label="Play: Building the Ethereum Universal Signer">
+                                        <img src="https://i.ytimg.com/vi/ofB1sgNUKVg/hqdefault.jpg" alt="" loading="lazy">
+                                        <span class="video-play" aria-hidden="true"></span>
+                                    </a>
+                                    <figcaption><span class="video-title">Building the Ethereum Universal Signer</span><span class="video-speaker">Nicolas Bacca</span></figcaption>
+                                </figure>
+                                <figure class="video">
+                                    <a class="video-frame" href="https://www.youtube.com/watch?v=XffwTy3S_FI&amp;t=152s" data-yt="XffwTy3S_FI" data-start="152" target="_blank" rel="noopener" aria-label="Play: You can't withdraw your privacy: PQ analysis of Kohaku privacy protocols">
+                                        <img src="https://i.ytimg.com/vi/XffwTy3S_FI/hqdefault.jpg" alt="" loading="lazy">
+                                        <span class="video-play" aria-hidden="true"></span>
+                                    </a>
+                                    <figcaption><span class="video-title">You can't withdraw your privacy: PQ analysis of Kohaku privacy protocols</span><span class="video-speaker">Simon Masson</span><div class="moment-links"><a href="https://github.com/ZKNoxHQ/Communications/blob/main/devcon20261105_quantum_privacy/beamer.pdf" target="_blank" rel="noopener">Slides</a></div></figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="moment moment-talk">
+                        <div class="moment-logo"><img src="logos/web3privacy-now.svg" alt="Web3Privacy Now" width="200" height="55"></div>
+                        <div class="moment-body">
+                            <p class="moment-kind">Talk</p>
+                            <h3>Ethereum Cypherpunk Congress 3, Mumbai</h3>
+                            <div class="videos">
+                                <figure class="video">
+                                    <a class="video-frame" href="https://www.youtube.com/watch?v=L5MY9yHY54I" data-yt="L5MY9yHY54I" target="_blank" rel="noopener" aria-label="Play: Advancing hardware security &amp; cryptography">
+                                        <img src="https://i.ytimg.com/vi/L5MY9yHY54I/hqdefault.jpg" alt="" loading="lazy">
+                                        <span class="video-play" aria-hidden="true"></span>
+                                    </a>
+                                    <figcaption><span class="video-title">Advancing hardware security &amp; cryptography</span><span class="video-speaker">Nicolas Bacca</span></figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="moment moment-hackathon">
+                        <time class="moment-date" datetime="2026-04">Apr</time>
+                        <div class="moment-logo moment-logo-light"><img src="logos/ethglobal-cannes.png" alt="ETHGlobal Cannes" width="421" height="190"></div>
+                        <div class="moment-body">
+                            <p class="moment-kind">Hackathon</p>
+                            <h3>ZKLARITY</h3>
+                            <p class="moment-meta">ETHGlobal Cannes</p>
+                            <div class="moment-links"><a href="https://github.com/ZKNoxHQ/ZKlarity" target="_blank" rel="noopener">Code</a></div>
+                        </div>
+                    </li>
+                    <li class="moment moment-talk">
+                        <div class="moment-logo"><span class="event-name">EthCC[9]</span></div>
+                        <div class="moment-body">
+                            <p class="moment-kind">Talks</p>
+                            <h3>EthCC[9], Cannes</h3>
+                            <div class="videos">
+                                <figure class="video">
+                                    <a class="video-frame" href="https://www.youtube.com/watch?v=R6JBd10bAo0" data-yt="R6JBd10bAo0" target="_blank" rel="noopener" aria-label="Play: Building a unified Ethereum experience for hardware signers">
+                                        <img src="https://i.ytimg.com/vi/R6JBd10bAo0/hqdefault.jpg" alt="" loading="lazy">
+                                        <span class="video-play" aria-hidden="true"></span>
+                                    </a>
+                                    <figcaption><span class="video-title">Building a unified Ethereum experience for hardware signers</span><span class="video-speaker">Nicolas Bacca</span></figcaption>
+                                </figure>
+                                <figure class="video">
+                                    <a class="video-frame" href="https://www.youtube.com/watch?v=FW5gkC9TwRg&amp;t=3s" data-yt="FW5gkC9TwRg" data-start="3" target="_blank" rel="noopener" aria-label="Play: Future-proof your treasury: post quantum accounts for Kohaku wallet">
+                                        <img src="https://i.ytimg.com/vi/FW5gkC9TwRg/hqdefault.jpg" alt="" loading="lazy">
+                                        <span class="video-play" aria-hidden="true"></span>
+                                    </a>
+                                    <figcaption><span class="video-title">Future-proof your treasury: post quantum accounts for Kohaku wallet</span><span class="video-speaker">Simon Masson</span><div class="moment-links"><a href="https://github.com/ZKNoxHQ/Communications/blob/main/ethcc26/beamer.pdf" target="_blank" rel="noopener">Slides</a></div></figcaption>
+                                </figure>
+                                <figure class="video">
+                                    <a class="video-frame" href="https://www.youtube.com/watch?v=f-i4i9oNluA" data-yt="f-i4i9oNluA" target="_blank" rel="noopener" aria-label="Play: Hardware wallet integration of privacy preserving protocols for the Kohaku wallet">
+                                        <img src="https://i.ytimg.com/vi/f-i4i9oNluA/hqdefault.jpg" alt="" loading="lazy">
+                                        <span class="video-play" aria-hidden="true"></span>
+                                    </a>
+                                    <figcaption><span class="video-title">Hardware wallet integration of privacy preserving protocols for the Kohaku wallet</span><span class="video-speaker">Renaud Dubois</span></figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+                <h2 class="timeline-year">2025</h2>
+                <ol class="moments">
+                    <li class="moment moment-hackathon">
+                        <time class="moment-date" datetime="2025-11">Nov</time>
+                        <div class="moment-logo moment-logo-light"><img src="logos/ethglobal-buenosaires.png" alt="ETHGlobal Buenos Aires" width="308" height="153"></div>
+                        <div class="moment-body">
+                            <p class="moment-kind">Hackathon</p>
+                            <h3>FROSTGUN</h3>
+                            <p class="moment-meta">ETHGlobal Buenos Aires</p>
+                            <div class="moment-links"><a href="https://ethglobal.com/showcase/frostgun-vmw1h" target="_blank" rel="noopener">Showcase</a><a href="https://github.com/ZKNoxHQ/frostgun" target="_blank" rel="noopener">Code</a></div>
+                        </div>
+                    </li>
+                    <li class="moment moment-talk">
+                        <div class="moment-logo"><img class="logo-tall" src="logos/devconnect-buenosaires.png" alt="Devconnect Buenos Aires" width="288" height="382"></div>
+                        <div class="moment-body">
+                            <p class="moment-kind">Talks</p>
+                            <h3>Devconnect, Buenos Aires</h3>
+                            <p class="moment-meta">Not recorded: slides only</p>
+                            <ul class="talks">
+                                <li>
+                                    <span class="video-title">Kohaku Hardware Signer: first post-quantum secure element implementation</span><span class="video-speaker">Simon Masson</span><div class="moment-links"><a href="https://github.com/ZKNoxHQ/Communications/blob/main/devconnect191125_mldsa_hw_onchain/beamer.pdf" target="_blank" rel="noopener">Slides</a></div>
+                                </li>
+                                <li>
+                                    <span class="video-title">Integration of privacy preserving primitives in hardware wallets</span><span class="video-speaker">Simon Masson</span><div class="moment-links"><a href="https://github.com/ZKNoxHQ/Communications/blob/main/DevConnect2025_hardware_privacy.pdf" target="_blank" rel="noopener">Slides</a></div>
+                                </li>
+                                <li>
+                                    <span class="video-title">Kohaku Wallet: post-quantum smart accounts on Ethereum today</span><span class="video-speaker">Renaud Dubois</span><div class="moment-links"><a href="https://github.com/ZKNoxHQ/Communications/blob/main/devconnect191125_PQKohaku/beamer.pdf" target="_blank" rel="noopener">Slides</a></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="moment moment-hackathon">
+                        <time class="moment-date" datetime="2025-07">Jul</time>
+                        <div class="moment-logo moment-logo-light"><img src="logos/ethglobal-cannes.png" alt="ETHGlobal Cannes" width="421" height="190"></div>
+                        <div class="moment-body">
+                            <p class="moment-kind">Hackathon</p>
+                            <h3>ZKIPPER</h3>
+                            <p class="moment-meta">ETHGlobal Cannes</p>
+                            <div class="moment-links"><a href="https://ethglobal.com/showcase/zkipper-czc3z" target="_blank" rel="noopener">Showcase</a><a href="https://github.com/ZKNoxHQ/ZKipper" target="_blank" rel="noopener">Code</a></div>
+                        </div>
+                    </li>
+                    <li class="moment moment-talk">
+                        <div class="moment-logo"><span class="event-name">EthCC[8]</span></div>
+                        <div class="moment-body">
+                            <p class="moment-kind">Talks</p>
+                            <h3>EthCC[8], Cannes</h3>
+                            <div class="videos">
+                                <figure class="video">
+                                    <a class="video-frame" href="https://www.youtube.com/watch?v=uQDaieH1myg" data-yt="uQDaieH1myg" target="_blank" rel="noopener" aria-label="Play: Migrating the coldest EOAs">
+                                        <img src="https://i.ytimg.com/vi/uQDaieH1myg/hqdefault.jpg" alt="" loading="lazy">
+                                        <span class="video-play" aria-hidden="true"></span>
+                                    </a>
+                                    <figcaption><span class="video-title">Migrating the coldest EOAs</span><span class="video-speaker">Nicolas Bacca</span></figcaption>
+                                </figure>
+                                <figure class="video">
+                                    <a class="video-frame" href="https://www.youtube.com/watch?v=5cFbHMuilok" data-yt="5cFbHMuilok" target="_blank" rel="noopener" aria-label="Play: Bringing Ethereum to post quantum era">
+                                        <img src="https://i.ytimg.com/vi/5cFbHMuilok/hqdefault.jpg" alt="" loading="lazy">
+                                        <span class="video-play" aria-hidden="true"></span>
+                                    </a>
+                                    <figcaption><span class="video-title">Bringing Ethereum to post quantum era</span><span class="video-speaker">Renaud Dubois</span><div class="moment-links"><a href="https://github.com/ZKNoxHQ/Communications/blob/main/ETHCC2025_BringEthereumtoPQ.pdf" target="_blank" rel="noopener">Slides</a></div></figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="moment moment-hackathon">
+                        <time class="moment-date" datetime="2025-05">May</time>
+                        <div class="moment-logo moment-logo-light"><img src="logos/ethglobal-prague.svg" alt="ETHGlobal Prague" width="634" height="236"></div>
+                        <div class="moment-body">
+                            <p class="moment-kind">Hackathon</p>
+                            <h3>PQKINGS</h3>
+                            <p class="moment-meta">ETHGlobal Prague</p>
+                            <div class="moment-links"><a href="https://ethglobal.com/showcase/pq-kings-y251k" target="_blank" rel="noopener">Showcase</a><a href="https://github.com/ZKNoxHQ/PQKINGS" target="_blank" rel="noopener">Code</a></div>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <footer data-zknox-footer></footer>
+
+    <script>
+        /* Recordings load only when played: the thumbnail is a link to YouTube,
+           replaced by the privacy-enhanced player on click. */
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest('a[data-yt]');
+            if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault();
+            var f = document.createElement('iframe');
+            f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1' +
+                (a.dataset.start ? '&start=' + a.dataset.start : '');
+            f.title = a.getAttribute('aria-label').replace(/^Play: /, '');
+            f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            f.allowFullscreen = true;
+            f.referrerPolicy = 'strict-origin-when-cross-origin';
+            var box = document.createElement('div');
+            box.className = 'video-frame';
+            box.appendChild(f);
+            a.replaceWith(box);
+        });
+    </script>
+</body>
+</html>

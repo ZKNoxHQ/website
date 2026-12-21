@@ -4,14 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>7702 Unchained — ZKNOX</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#ffffff;--card:#f8f9fa;--border:#e2e8f0;--text:#1a1a2e;--dim:#4a5568;--blue:#4f8ff7;--purple:#9b6dff;--green:#22c55e;--orange:#f59e0b;--red:#ef4444}
-body{background:var(--bg);color:var(--text);font-family:'Source Sans 3',-apple-system,system-ui,sans-serif;padding:24px;padding-top:94px;max-width:760px;margin:0 auto;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:'Archivo',-apple-system,system-ui,sans-serif;padding:24px;padding-top:94px;max-width:760px;margin:0 auto;overflow-x:hidden}
 
 /* Shared shell: nav, footer and the site palette come from styles.css; nav.js
    injects the mobile nav behaviour. The dapp keeps its own layout and palette
@@ -73,7 +71,7 @@ textarea{height:64px;resize:vertical}
 <div class="header">
   <h1 style="font-size:36px">7702 Unchained</h1>
 </div>
-<p class="sub" style="margin-bottom:28px">Sign &amp; broadcast EIP-7702 delegation transactions — mnemonic or Ledger<br/>Sideload <strong>7702 Unchained</strong> from <a href="/sideloader.html" target="_blank" style="color:var(--orange);text-decoration:underline;font-weight:600;font-size:17px">ZKNOX orange</a></p>
+<p class="sub" style="margin-bottom:28px">Sign &amp; broadcast EIP-7702 delegation transactions — mnemonic or Ledger<br/>Sideload <strong>7702 Unchained</strong> from <a href="/sideloader.html" target="_blank" style="color:var(--orange);text-decoration:underline;font-weight:600;font-size:17px">ZKNOX hardware apps</a></p>
 
 <div class="chain-bar">
   <select id="chain-select">
@@ -626,13 +624,7 @@ $btnLOR.addEventListener("click",async()=>{if(!confirm("Revoke?"))return;$btnLOR
 });
 </script>
 
-<footer>
-    <div class="container">
-        <div class="footer-content">
-            <p class="footer-copy">Copyright &copy; 2025 <a href="index.html">ZKNOX</a> All rights reserved.</p>
-        </div>
-    </div>
-</footer>
+<footer data-zknox-footer></footer>
 
 </body>
 </html>
