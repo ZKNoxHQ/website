@@ -153,7 +153,7 @@
 
             if (!link.items) {
                 html += '<a href="' + link.href + '" class="' + cls + '"' +
-                    (link.external ? ' target="_blank" rel="noopener"' : '') + '>' + esc(link.label) + '</a>';
+                    (link.external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(link.label) + '</a>';
                 return;
             }
             html += '<div class="nav-dropdown">' +
@@ -161,7 +161,7 @@
                 '<div class="dropdown-menu">';
             link.items.forEach(function (item) {
                 html += '<a href="' + item.href + '" class="dropdown-item"' +
-                    (item.external ? ' target="_blank" rel="noopener"' : '') + '>' + esc(item.label) + '</a>';
+                    (item.external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(item.label) + '</a>';
             });
             html += '</div></div>';
         });
