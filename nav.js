@@ -26,6 +26,7 @@
                 { label: 'PQ 4337 wallet', href: 'https://pq4337.netlify.app/', external: true }
             ]
         },
+        { label: 'Blog', href: 'https://zknox.eth.limo/', external: true },
         { label: 'Media', href: '/media.html' },
         { label: 'Team', href: '/team.html' }
     ];
@@ -151,7 +152,8 @@
             var cls = 'nav-link' + (active ? ' active' : '');
 
             if (!link.items) {
-                html += '<a href="' + link.href + '" class="' + cls + '">' + esc(link.label) + '</a>';
+                html += '<a href="' + link.href + '" class="' + cls + '"' +
+                    (link.external ? ' target="_blank" rel="noopener"' : '') + '>' + esc(link.label) + '</a>';
                 return;
             }
             html += '<div class="nav-dropdown">' +
