@@ -53,8 +53,9 @@
                         </div>
                         <div class="offer-proof">
                             <p>
-                                We wrote EIP-8051 (ML-DSA) and EIP-8052 (Falcon), and our optimisation cut Falcon signature
-                                verification on Ethereum from 24M to 2M gas.
+                                We developed the first post-quantum account with ERC-4337, 18 months before the Hegota
+                                devnet, and made its gas cost and hardware signing practical first. We wrote EIP-8051
+                                (ML-DSA) and EIP-8052 (Falcon).
                             </p>
                             <div class="moment-links">
                                 <a href="https://eips.ethereum.org/EIPS/eip-8051" target="_blank" rel="noopener">EIP-8051</a>
@@ -62,6 +63,21 @@
                                 <a href="https://github.com/ZKNoxHQ/ETHFALCON" target="_blank" rel="noopener">ETHFALCON</a>
                                 <a href="https://github.com/ZKNoxHQ/ETHDILITHIUM" target="_blank" rel="noopener">ETHDILITHIUM</a>
                                 <a href="https://pq4337.netlify.app/" target="_blank" rel="noopener">PQ 4337 wallet</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="offer">
+                        <div class="offer-what">
+                            <h3>Protocol design</h3>
+                            <p>Migrations and evolutions for existing protocols, when the cryptography they rely on has to change.</p>
+                        </div>
+                        <div class="offer-proof">
+                            <p>
+                                BN254 should no longer be trusted to protect funds. We laid out how the privacy protocols
+                                built on it can move to BLS12-381 without giving up their users' private state.
+                            </p>
+                            <div class="moment-links">
+                                <a href="https://zknox.eth.limo/posts/2026/12/15/migration-bls12.html" target="_blank" rel="noopener">BN254 to BLS12-381 migration</a>
                             </div>
                         </div>
                     </li>
@@ -77,6 +93,7 @@
                             <div class="moment-links">
                                 <a href="https://zknox.eth.limo/posts/2026/03/26/privacy-pools-postmortem.html" target="_blank" rel="noopener">Privacy Pools</a>
                                 <a href="https://zknox.eth.limo/posts/2026/10/08/ppoi-dummybug.html" target="_blank" rel="noopener">PPOI circuit flaw</a>
+                                <a href="https://zknox.eth.limo/posts/2026/12/15/migration-bls12.html" target="_blank" rel="noopener">BN254 security</a>
                             </div>
                         </div>
                     </li>

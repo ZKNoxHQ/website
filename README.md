@@ -41,14 +41,14 @@ website/
 │
 ├── index.html              # Home
 ├── services.html           # Services: what we do, with the work behind each offer
-├── demo.html               # Demo: Ledger official apps, Ledger ZKNOX apps, Rust Railgun wallet, PQ 4337 wallet
+├── demo.html               # Demo: Ledger official apps, Ledger apps, Rust Railgun wallet, PQ 4337 wallet
 ├── media.html              # Timeline, newest first: one entry per event, talk videos embedded
 ├── team.html               # The three of us, one page
 ├── 404.html                # Not-found page; also redirects the old page addresses
 │
 ├── official-apps.html      # Ledger official apps (engine: ZKNOX Blue) - official app installer
-├── sideloader.html         # Ledger ZKNOX apps (engine: ZKNOX Orange) - sideloader
-├── unchained.html          # 7702 Unchained - EIP-7702 delegation UI (linked from the Ledger ZKNOX apps catalog)
+├── sideloader.html         # Ledger apps (engine: ZKNOX Orange) - sideloader
+├── unchained.html          # 7702 Unchained - EIP-7702 delegation UI (linked from the Ledger apps catalog)
 │
 ├── styles.css              # Global stylesheet
 ├── nav.js                  # Shared navigation and footer (all pages)
@@ -108,9 +108,9 @@ at the site root; the `zknox-orange/` submodule supplies the JS bundle and the a
 |------|-------------|
 | `index.html` | Home: hero, partners |
 | `services.html` | Services: signer apps, post-quantum migration, security reviews |
-| `demo.html` | Ledger official apps, Ledger ZKNOX apps, Rust Railgun wallet and PQ 4337 wallet |
+| `demo.html` | Ledger official apps, Ledger apps, Rust Railgun wallet and PQ 4337 wallet |
 | `official-apps.html` | Ledger official apps installer (ZKNOX Blue engine, reads `zknox-blue/`) |
-| `sideloader.html` | Ledger ZKNOX apps sideloader (ZKNOX Orange engine, reads `zknox-orange/`) |
+| `sideloader.html` | Ledger apps sideloader (ZKNOX Orange engine, reads `zknox-orange/`) |
 | `unchained.html` | 7702 Unchained EIP-7702 delegation tool |
 | `media.html` | Talks (with embedded videos) and hackathons, newest first |
 | `team.html` | Nicolas, Renaud and Simon |
@@ -128,7 +128,7 @@ at the site root; the `zknox-orange/` submodule supplies the JS bundle and the a
 - Black band at the top of every page (nav + title), white content below
 - Brand violet from the logo: `#730093`, with `#d08cf2` for violet on black
 - Archivo, wide and heavy for headings (echoing the wordmark), regular for text
-- Hairline-ruled lists rather than cards; one accent colour per tool (blue for Ledger official apps, orange for Ledger ZKNOX apps)
+- Hairline-ruled lists rather than cards; one accent colour per tool (blue for Ledger official apps, orange for Ledger apps)
 
 ## External Links
 

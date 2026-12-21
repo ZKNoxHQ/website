@@ -326,18 +326,6 @@ nav {
     max-width: 34em;
 }
 
-/* Tool pages: square illustration beside the title */
-.hero-image {
-    flex: 0 0 300px;
-}
-
-.hero-image img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 20px;
-}
-
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1151,11 +1139,6 @@ footer {
         flex-direction: column;
         align-items: flex-start;
         gap: 2.25rem;
-    }
-
-    .hero-image {
-        flex: 0 0 auto;
-        width: 180px;
     }
 
     .hero-mark {
