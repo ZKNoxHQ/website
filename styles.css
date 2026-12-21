@@ -1187,9 +1187,12 @@ footer {
         gap: 2.25rem;
     }
 
+    /* two columns, each logo centred in its cell, so the rows line up */
     .logo-row {
-        justify-content: flex-start;
-        gap: 2rem 2.5rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-items: center;
+        gap: 2.25rem 1rem;
     }
 
     .tools {
