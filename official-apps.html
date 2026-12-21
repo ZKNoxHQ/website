@@ -480,13 +480,16 @@
     <nav data-zknox-nav></nav>
 
     <!-- Hero Section -->
-    <header class="hero">
+    <header class="hero hero-tool">
         <div class="hero-container">
             <div class="hero-content">
                 <h1>Ledger official apps</h1>
                 <p class="hero-lead">
                     Install and manage genuine Ledger apps on your hardware wallet.
                 </p>
+            </div>
+            <div class="hero-image">
+                <img src="zknox-blue/zknox-blue.jpg" alt="" width="800" height="800">
             </div>
         </div>
     </header>
@@ -927,7 +930,7 @@
                                                 log(`⚠️ FIRMWARE UPDATE REQUIRED`, 'error');
                                                 log(`Apps are available for firmware ${fwInfo.version}`, 'warning');
                                                 log(`Your device has firmware ${deviceInfo.version}`, 'warning');
-                                                log(`Update the firmware first with Ledger apps: <a href="https://zknox.com/sideloader.html">zknox.com/sideloader.html</a> (section Firmware)`, 'warning');
+                                                log(`Update the firmware first with ZKNOX hardware apps: <a href="https://zknox.com/sideloader.html">zknox.com/sideloader.html</a> (section Firmware)`, 'warning');
                                             }
                                         }
                                     }
@@ -1186,7 +1189,7 @@
                 log(`❌ Cannot install apps - firmware update required!`, 'error');
                 log(`Your device: firmware ${deviceInfo.version}`, 'warning');
                 log(`Apps require: firmware ${window.appsFirmwareVersion}`, 'warning');
-                log(`Update the firmware first with Ledger apps (zknox.com/sideloader.html, section Firmware).`, 'info');
+                log(`Update the firmware first with ZKNOX hardware apps (zknox.com/sideloader.html, section Firmware).`, 'info');
                 return;
             }
             

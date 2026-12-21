@@ -21,7 +21,7 @@
         { label: 'Services', href: '/services.html' },
         {
             label: 'Demo', href: '/demo.html', items: [
-                { label: 'Ledger apps', href: '/sideloader.html' },
+                { label: 'ZKNOX hardware apps', href: '/sideloader.html' },
                 { label: 'Rust Railgun wallet', href: 'https://railgun-hardware.netlify.app/', external: true },
                 { label: 'PQ 4337 wallet', href: 'https://pq4337.netlify.app/', external: true }
             ]

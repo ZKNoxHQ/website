@@ -319,6 +319,29 @@ nav {
     text-wrap: balance;
 }
 
+/* Home headline: sized to stay on two lines on desktop. Its longest line,
+   "We build and break the cryptography", is about 20.4 font-sizes wide. */
+.hero-home h1 {
+    font-size: clamp(2.5rem, 4.4vw, 3.4rem);
+}
+
+/* Tool pages: square illustration on the right, centred on the title block,
+   with equal space above and below it in the black band */
+.hero-tool {
+    padding-bottom: 4.5rem;
+}
+
+.hero-image {
+    flex: 0 0 clamp(200px, 24vw, 280px);
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+}
+
 .hero-lead {
     font-size: clamp(1.1rem, 1.5vw, 1.3rem);
     line-height: 1.55;
@@ -334,30 +357,6 @@ nav {
 }
 
 /* Home: the logo symbol, ringed by a fading hexagonal point lattice */
-.hero-mark {
-    position: relative;
-    flex: 0 0 clamp(260px, 33vw, 420px);
-    aspect-ratio: 1;
-}
-
-.hero-mark::before {
-    content: '';
-    position: absolute;
-    inset: -48%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='55.426'%3E%3Cg fill='%23a45fcb'%3E%3Ccircle r='1.4'/%3E%3Ccircle cx='32' r='1.4'/%3E%3Ccircle cy='55.426' r='1.4'/%3E%3Ccircle cx='32' cy='55.426' r='1.4'/%3E%3Ccircle cx='16' cy='27.713' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
-    background-position: center;
-    -webkit-mask-image: radial-gradient(closest-side, transparent 50%, #000 58%, transparent 100%);
-    mask-image: radial-gradient(closest-side, transparent 50%, #000 58%, transparent 100%);
-    pointer-events: none;
-}
-
-.hero-mark img {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
 .page-header {
     padding: calc(var(--nav-height) + 4rem) 2rem 3.75rem;
 }
@@ -728,6 +727,11 @@ nav {
     height: auto;
 }
 
+/* Upright logos (Devconnect) use more of the tile's height to stay legible */
+.moment-logo .logo-tall {
+    max-height: 54px;
+}
+
 .event-name {
     color: #fff;
     font-size: 0.98rem;
@@ -923,12 +927,9 @@ a.video-frame:hover img {
     background: var(--paper);
 }
 
-.tool-blue {
-    --tool: #1d4ed8;
-}
-
-.tool-orange {
-    --tool: #c2410c;
+/* The installer spans the row; the wallets that use its apps sit below it */
+.tool-wide {
+    grid-column: 1 / -1;
 }
 
 .tool h2 {
@@ -1141,10 +1142,16 @@ footer {
         gap: 2.25rem;
     }
 
-    .hero-mark {
+    .hero-tool {
+        padding-bottom: 2.75rem;
+    }
+
+    /* Phones and tablets: the illustration goes above the title, centred */
+    .hero-image {
         order: -1;
         flex: 0 0 auto;
-        width: 150px;
+        align-self: center;
+        width: 160px;
     }
 
     .page-header {
@@ -1251,13 +1258,6 @@ footer {
     .videos,
     .talks {
         grid-template-columns: 1fr;
-    }
-}
-
-/* Phones: the hero is text only */
-@media (max-width: 600px) {
-    .hero-mark {
-        display: none;
     }
 }
 
