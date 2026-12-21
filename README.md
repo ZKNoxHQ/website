@@ -78,7 +78,9 @@ website/
     [ZKNoxHQ/Communications](https://github.com/ZKNoxHQ/Communications). A talk without a recording
     goes in the event's `<ul class="talks">` list (title, speaker, slides) instead of a video.
   - Logos: put a white logo in `logos/` and replace the item's `<span class="event-name">…</span>`
-    with `<img src="logos/NAME.svg" alt="…">`. EthCC and ETHGlobal still show their name as text.
+    with `<img src="logos/NAME.svg" alt="…">`. A logo with dark artwork (the ETHGlobal city logos)
+    goes on a white tile: add `moment-logo-light` to its `.moment-logo`. EthCC and Devconnect
+    still show their name as text.
 - **Old addresses** (`research.html`, `talks.html`, `team-simon.html`, ...) are sent to
   their new place by the small redirect map in `404.html`.
 

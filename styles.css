@@ -726,6 +726,12 @@ nav {
     overflow: hidden;
 }
 
+/* Logos with dark artwork (ETHGlobal city logos) sit on a white tile */
+.moment-logo-light {
+    background: #fff;
+    border: 1px solid var(--line);
+}
+
 .moment-logo img {
     display: block;
     max-width: 100%;
