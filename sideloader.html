@@ -180,6 +180,7 @@
         .catalog-card .card-desc { font-size: 0.8rem; color: var(--text-muted); }
         .catalog-card .card-status { font-size: 0.75rem; margin-top: 0.5rem; font-family: 'IBM Plex Mono', monospace; color: var(--text-muted); }
         .catalog-card .card-status.loaded { color: var(--success); }
+        .front-link { padding: 0.25rem 0.75rem; font-size: 0.75rem; font-family: 'IBM Plex Mono', monospace; background: var(--accent-primary); color: #fff; border-radius: 4px; text-decoration: none; font-weight: 600; }
     </style>
     <script src="/nav.js" defer></script>
 </head>
@@ -484,10 +485,10 @@
 
                 if (app.frontUrl) {
                     const link = document.createElement('a');
+                    link.className = 'front-link';
                     link.href = app.frontUrl;
                     link.target = '_blank';
                     link.textContent = app.frontLabel || 'front';
-                    link.style.cssText = 'padding:0.25rem 0.75rem;font-size:0.75rem;font-family:"IBM Plex Mono",monospace;background:var(--accent-primary);color:#fff;border-radius:4px;text-decoration:none;font-weight:600;';
                     wrapper.appendChild(link);
                 }
 
